@@ -1,0 +1,16 @@
+[package]
+name = "vc-app"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+[dependencies]
+vc-core.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+vc-assets.workspace = true
+vc-world.workspace = true
+vc-mesh.workspace = true
+vc-net.workspace = true
+vc-render.workspace = true
+winit = "0.30"
+memmap2 = "0.9"

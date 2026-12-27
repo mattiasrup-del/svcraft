@@ -1,0 +1,5 @@
+target*/
+dist/
+bridge/build/
+data/
+out/

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+[workspace.dependencies]
+vc-core = { path = "crates/core" }
+vc-assets = { path = "crates/assets" }
+vc-world = { path = "crates/world" }
+vc-mesh = { path = "crates/mesh" }
+vc-net = { path = "crates/net" }
+vc-render = { path = "crates/render" }
+glam = { version = "0.34", features = ["bytemuck"] }
+bytemuck = { version = "1", features = ["derive"] }
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = 1
+# what players get: no debug information, no folder names of the computer it was built on (see build-exe.sh)
+[profile.dist]
+inherits = "release"
+debug = 0
+strip = true
